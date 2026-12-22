@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Oratile — Cybersecurity Analyst in training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFBFD;
+    --bg-soft: #FFE7F0;
+    --bg-soft-2: #FFF0F6;
+    --ink: #2B1522;
+    --ink-soft: #8A5E74;
+    --pink: #FF6FA6;
+    --pink-deep: #C23570;
+    --pink-line: #FFC7DF;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #FFFBFD;
+      --bg-soft: #FFE7F0;
+      --ink: #2B1522;
+      --ink-soft: #8A5E74;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; position: relative; }
+
+  header.hero { padding: 76px 0 60px; position: relative; }
+  .blob {
+    position: absolute;
+    top: -120px;
+    right: -140px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #FFD3E7 0%, rgba(255,211,231,0) 72%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  header.hero > * { position: relative; z-index: 1; }
+
+  .eyebrow-line { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+  .eyebrow-line .heart { font-size: 15px; line-height: 1; }
+  .eyebrow-line span { font-size: 14px; color: var(--ink-soft); }
+
+  h1.name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(52px, 12vw, 84px);
+    line-height: 0.96;
+    margin: 0 0 18px;
+    max-width: 11ch;
+    color: var(--pink-deep);
+  }
+  .role {
+    font-size: clamp(17px, 3.6vw, 20px);
+    color: var(--ink-soft);
+    max-width: 46ch;
+    line-height: 1.55;
+    margin: 0 0 32px;
+  }
+  .role strong { color: var(--ink); font-weight: 600; }
+
+  .hero-bar {
+    height: 4px;
+    width: 90px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--pink), #FFB3D1);
+    transform-origin: left;
+    animation: growbar 900ms cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes growbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .hero-bar { animation: none; } }
+
+  .links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px;
+    border: 1.5px solid var(--pink-line);
+    font-size: 14px; font-weight: 500;
+    text-decoration: none; color: var(--ink);
+    transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+  }
+  .pill:hover { background: var(--bg-soft-2); border-color: var(--pink); transform: translateY(-1px); }
+  .pill.solid { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 6px 16px rgba(255,111,166,0.35); }
+  .pill.solid:hover { background: var(--pink-deep); border-color: var(--pink-deep); }
+
+  section { padding: 56px 0; border-top: 2px dotted var(--pink-line); }
+
+  h2.section-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 34px);
+    margin: 0 0 8px;
+    color: var(--pink-deep);
+  }
+  .section-sub { color: var(--ink-soft); font-size: 15px; margin: 0 0 32px; max-width: 52ch; line-height: 1.6; }
+
+  .story p { font-size: 16.5px; line-height: 1.75; color: var(--ink); max-width: 62ch; margin: 0 0 18px; }
+  .story p:last-child { margin-bottom: 0; }
+
+  .cert-tier {
+    background: var(--bg-soft-2);
+    border: 1.5px solid var(--pink-line);
+    border-radius: 22px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+  }
+  .cert-tier:last-child { margin-bottom: 0; }
+  .cert-tier h3 { font-size: 13px; font-weight: 600; color: var(--pink-deep); margin: 0 0 12px; }
+  .cert-list { list-style: none; margin: 0; padding: 0; }
+  .cert-list li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 11px 0; border-bottom: 1px solid rgba(194,53,112,0.12);
+    font-size: 15.5px;
+  }
+  .cert-list li:last-child { border-bottom: none; }
+  .cert-list li::before { content: "♡ "; color: var(--pink); margin-right: 2px; }
+  .cert-name { font-weight: 500; }
+  .cert-meta { color: var(--ink-soft); font-size: 13.5px; white-space: nowrap; }
+
+  .projects { display: flex; flex-direction: column; gap: 20px; }
+  .project {
+    background: var(--bg-soft-2);
+    border: 1.5px solid var(--pink-line);
+    border-radius: 22px;
+    padding: 22px 24px;
+  }
+  .project.active { border-color: var(--pink); }
+  .project-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .project h3 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 22px; margin: 0; color: var(--pink-deep); }
+  .status {
+    font-size: 12.5px; font-weight: 500; color: var(--pink-deep);
+    background: #fff; border: 1px solid var(--pink-line);
+    padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .project p { color: var(--ink-soft); font-size: 15px; line-height: 1.6; margin: 0 0 12px; max-width: 58ch; }
+  .project a.repo-link {
+    font-size: 14px; font-weight: 600; color: var(--pink-deep);
+    text-decoration: none; border-bottom: 1.5px solid var(--pink-line);
+  }
+  .project a.repo-link:hover { border-color: var(--pink-deep); }
+
+  footer { padding: 52px 0 68px; border-top: 2px dotted var(--pink-line); }
+  footer p { color: var(--ink-soft); font-size: 14px; margin: 0 0 20px; }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--pink-deep); outline-offset: 3px; }
+
+  @media (max-width: 480px) {
+    header.hero { padding: 56px 0 44px; }
+    section { padding: 44px 0; }
+    .blob { width: 260px; height: 260px; top: -80px; right: -100px; }
+    .cert-list li { flex-direction: column; align-items: flex-start; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="eyebrow-line">
+        <span class="heart">✦</span>
+        <span>Gauteng, South Africa</span>
+      </div>
+      <h1 class="name">Oratile</h1>
+      <p class="role">
+        <strong>Cybersecurity analyst in training</strong> — IT Helpdesk Intern at an MSP, building toward SOC and detection engineering work. Came into security from philosophy and psychology, and treats that as an asset, not a gap to explain away.
+      </p>
+      <div class="hero-bar"></div>
+      <div class="links-row">
+        <a class="pill solid" href="https://github.com/oraa_in_tech" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://linkedin.com/in/oratile-s-b95751326" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <section id="story">
+      <h2 class="section-title">The pivot</h2>
+      <div class="story">
+        <p>A Bachelor of Arts in Philosophy and Psychology from the University of the Witwatersrand taught how to read behaviour, weigh evidence, and argue from first principles. Security work rewards exactly that: understanding how people get manipulated, and reasoning carefully from limited signals to a conclusion.</p>
+        <p>The move into cybersecurity has been deliberate and self-directed — certifications first, hands-on labs now, with the goal of a SOC analyst role.</p>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2 class="section-title">Certifications</h2>
+      <p class="section-sub">Earned credentials, plus what's coming next.</p>
+
+      <div class="cert-tier">
+        <h3>Earned</h3>
+        <ul class="cert-list">
+          <li><span class="cert-name">CompTIA Security+</span><span class="cert-meta">May 2026</span></li>
+          <li><span class="cert-name">Microsoft AZ-900 (Azure Fundamentals)</span><span class="cert-meta">July 2026</span></li>
+          <li><span class="cert-name">Microsoft SC-900 (Security Fundamentals)</span><span class="cert-meta">Sept 2026</span></li>
+        </ul>
+      </div>
+
+      <div class="cert-tier">
+        <h3>Up next</h3>
+        <ul class="cert-list">
+          <li><span class="cert-name">NQF 5 Occupational Certificate: Cybersecurity Analyst</span><span class="cert-meta">Mecer Inter-Ed · expected Oct 2026</span></li>
+          <li><span class="cert-name">Microsoft AI-900</span><span class="cert-meta">Next</span></li>
+          <li><span class="cert-name">Microsoft AZ-104</span><span class="cert-meta">Next</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Hands-on lab work, documented honestly — including what's still unfinished.</p>
+
+      <div class="projects">
+        <div class="project active">
+          <div class="project-top">
+            <h3>Phishing analysis lab</h3>
+            <span class="status">In progress</span>
+          </div>
+          <p>A home lab built on a VirtualBox Ubuntu VM for investigating phishing emails: header analysis, URL and attachment inspection, and IOC extraction. Being written up and published to GitHub.</p>
+          <a class="repo-link" href="https://github.com/oraa_in_tech" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+        <div class="project">
+          <div class="project-top">
+            <h3>Wazuh detection lab</h3>
+            <span class="status">Coming soon</span>
+          </div>
+          <p>A Wazuh SIEM lab with a Windows endpoint running Sysmon, used to test and write custom detection rules mapped to MITRE ATT&amp;CK. Each rule will ship with the technique it detects, the raw log evidence, and tuning notes.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Open to SOC analyst and cybersecurity roles across South Africa and remote.</p>
+      <div class="links-row">
+        <a class="pill solid" href="https://github.com/oraa_in_tech" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://linkedin.com/in/oratile-s-b95751326" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
